@@ -1,0 +1,43 @@
+.analog-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.clock-label {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.analog-svg {
+  width: 300px;
+  height: 300px;
+  filter: drop-shadow(0 0 30px rgba(0, 229, 255, 0.2));
+}
+
+.digital-readout {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+
+  .dr-hours { color: var(--accent-cyan); }
+  .dr-minutes { color: #fff; }
+  .dr-seconds { color: var(--accent-magenta); }
+  .dr-sep {
+    color: var(--text-dim);
+    animation: blink 1s step-end infinite;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}

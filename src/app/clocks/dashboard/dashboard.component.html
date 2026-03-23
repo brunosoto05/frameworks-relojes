@@ -1,0 +1,76 @@
+<div class="dashboard">
+
+  <!-- ── TOP NAV ── -->
+  <header class="nav">
+    <div class="nav-brand">
+      <span class="nav-icon">⧖</span>
+      <span class="nav-title">TIMEVIZ</span>
+    </div>
+    <div class="nav-center">
+      <span class="nav-time">{{ currentTime() | date:'HH:mm:ss' }}</span>
+      <span class="nav-date">{{ currentTime() | date:'EEEE, d MMMM yyyy' }}</span>
+    </div>
+    <div class="nav-user">
+      <span class="user-badge">{{ userName() }}</span>
+      <button class="btn-logout" (click)="logout()">Salir ⇥</button>
+    </div>
+  </header>
+
+  <!-- ── CONTROL BAR ── -->
+  <div class="control-bar">
+
+    <div class="control-group">
+      <label class="control-label">VISUALIZADOR</label>
+      <div class="select-wrap">
+        <select (change)="onClockChange($event)">
+          <option *ngFor="let clock of clockOptions" [value]="clock.id">
+            {{ clock.icon }} {{ clock.label }}
+          </option>
+        </select>
+        <span class="select-arrow">▾</span>
+      </div>
+    </div>
+
+    <div class="clock-desc">
+      <span class="desc-icon">{{ selectedClock.icon }}</span>
+      <span class="desc-text">{{ selectedClock.description }}</span>
+    </div>
+
+    <div class="control-group slider-group">
+      <label class="control-label">AJUSTE DE TIEMPO
+        <span class="offset-badge" [class.active]="sliderValue() !== 0">
+          {{ formatOffsetLabel() }}
+        </span>
+      </label>
+      <div class="slider-row">
+        <input
+          type="range" min="-720" max="720" step="1"
+          [value]="sliderValue()"
+          (input)="onSliderChange($event)"
+          class="time-slider"
+        />
+        <button class="btn-reset" (click)="resetTime()" [class.visible]="sliderValue() !== 0">↺</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── CLOCK STAGE ── -->
+  <main class="stage">
+    <div class="clock-wrapper">
+      <app-analog-clock    *ngIf="selectedClockId() === 'analog'"    [time]="currentTime()" />
+      <app-digital-clock   *ngIf="selectedClockId() === 'digital'"   [time]="currentTime()" />
+      <app-binary-clock    *ngIf="selectedClockId() === 'binary'"    [time]="currentTime()" />
+      <app-radar-clock     *ngIf="selectedClockId() === 'radar'"     [time]="currentTime()" />
+      <app-sunmoon-clock   *ngIf="selectedClockId() === 'sunmoon'"   [time]="currentTime()" />
+      <app-word-clock      *ngIf="selectedClockId() === 'wordclock'" [time]="currentTime()" />
+      <app-progress-clock  *ngIf="selectedClockId() === 'progress'"  [time]="currentTime()" />
+      <app-matrix-clock    *ngIf="selectedClockId() === 'matrix'"    [time]="currentTime()" />
+      <app-hex-clock       *ngIf="selectedClockId() === 'hexagonal'" [time]="currentTime()" />
+      <app-flip-clock      *ngIf="selectedClockId() === 'flip'"      [time]="currentTime()" />
+      <app-particle-clock  *ngIf="selectedClockId() === 'particles'" [time]="currentTime()" />
+      <app-timezone-clock  *ngIf="selectedClockId() === 'timezone'"  [time]="currentTime()" />
+    </div>
+  </main>
+
+</div>

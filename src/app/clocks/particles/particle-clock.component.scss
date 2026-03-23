@@ -1,0 +1,34 @@
+.particle-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.clock-label {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.particle-canvas {
+  width: 580px;
+  max-width: 100%;
+  height: 200px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.particle-time {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+  color: var(--text-secondary);
+
+  .pt-h { color: var(--accent-cyan); font-weight: 700; }
+  .pt-m { color: var(--accent-green); font-weight: 700; }
+  .pt-s { color: var(--accent-magenta); font-weight: 700; }
+}
